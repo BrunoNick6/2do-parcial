@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universidad - Informática</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --card: #ffffff;
+    --border: #e0ddd6;
+    --accent: #1a5c8c;
+    --accent2: #2d8c6b;
+    --accent3: #c45c1a;
+    --text: #1c1b18;
+    --muted: #6b6962;
+    --table-head: #1a2d3d;
+    --table-alt: #f0f4f8;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* HEADER */
+  header {
+    background: var(--table-head);
+    color: #fff;
+    padding: 1.5rem 2.5rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    border-bottom: 3px solid var(--accent);
+  }
+  header .logo { font-family: var(--sans); font-size: 1.5rem; font-weight: 600; letter-spacing: 0px; }
+  header .subtitle { font-size: 0.82rem; color: #9eb3c4; letter-spacing: 0.04em; margin-top: 4px; }
+  header .meta { font-size: 0.78rem; color: #7a9ab4; margin-top: 2px; }
+
+  /* NAV TABS */
+  nav { display: flex; background: var(--table-head); border-bottom: 2px solid #2a3f52; }
+  nav button {
+    font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+    color: #9eb3c4; background: none; border: none; padding: 0.75rem 1.5rem;
+    cursor: pointer; letter-spacing: 0.04em; text-transform: uppercase;
+    border-bottom: 3px solid transparent; transition: all 0.2s;
+  }
+  nav button.active { color: #fff; border-bottom-color: var(--accent); }
+  nav button:hover:not(.active) { color: #ddeaf3; border-bottom-color: #4a7a9b; }
+
+  /* SECTIONS */
+  section { display: none; padding: 2rem 2.5rem; max-width: 1000px; margin: 0 auto; }
+  section.active { display: block; }
+
+  .section-title {
+    font-family: var(--mono); font-size: 1.1rem; font-weight: 500;
+    color: var(--accent); border-left: 3px solid var(--accent);
+    padding-left: 0.8rem; margin-bottom: 1.5rem; letter-spacing: -0.5px;
+  }
+  .section-badge {
+    display: inline-block; font-size: 0.7rem; font-family: var(--mono);
+    background: #e7f0f8; color: var(--accent); padding: 2px 8px;
+    border-radius: 2px; margin-left: 8px; vertical-align: middle;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.5rem; margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card h3 { font-size: 0.9rem; font-weight: 500; color: var(--muted); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* FORM ELEMENTS */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .field label { display: block; font-size: 0.78rem; font-weight: 500; color: var(--muted); margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .field input, .field select {
+    width: 100%; padding: 0.55rem 0.75rem; font-family: var(--sans); font-size: 0.92rem;
+    border: 1.5px solid var(--border); border-radius: 3px; background: #fafaf8;
+    color: var(--text); transition: border-color 0.15s;
+    outline: none;
+  }
+  .field input:focus, .field select:focus { border-color: var(--accent); background: #fff; }
+
+  .btn {
+    padding: 0.6rem 1.4rem; font-family: var(--sans); font-size: 0.88rem; font-weight: 500;
+    border: none; border-radius: 3px; cursor: pointer; transition: all 0.15s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #165280; }
+  .btn-secondary { background: #e8e6e1; color: var(--text); margin-left: 0.5rem; }
+  .btn-secondary:hover { background: #d9d7d2; }
+  .btn-success { background: var(--accent2); color: #fff; margin-left: 0.5rem; }
+  .btn-success:hover { background: #237558; }
+
+  /* TABLA CUADRO */
+  .tabla-cuadro {
+    width: 100%; border-collapse: collapse; font-size: 0.88rem;
+    font-family: var(--mono);
+  }
+  .tabla-cuadro thead tr:first-child th {
+    background: var(--table-head); color: #fff; padding: 0.65rem 1rem;
+    text-align: center; font-weight: 500; font-size: 0.82rem; letter-spacing: 0.04em;
+  }
+  .tabla-cuadro thead tr:last-child th {
+    background: #2a3f52; color: #9eb3c4; padding: 0.5rem 0.8rem;
+    text-align: center; font-size: 0.78rem; font-weight: 400;
+  }
+  .tabla-cuadro thead tr:last-child th:first-child { text-align: left; }
+  .tabla-cuadro tbody tr td {
+    padding: 0.6rem 0.8rem; border-bottom: 1px solid #eeecea; text-align: center;
+  }
+  .tabla-cuadro tbody tr td:first-child { text-align: left; font-weight: 500; color: var(--muted); }
+  .tabla-cuadro tbody tr:nth-child(even) { background: var(--table-alt); }
+  .tabla-cuadro tbody tr.totales-row { background: #eaf2fb !important; font-weight: 600; }
+  .tabla-cuadro tbody tr.totales-row td { color: var(--accent); border-top: 2px solid var(--accent); }
+  .total-col { background: #f0f7e8 !important; color: var(--accent2) !important; font-weight: 600 !important; }
+
+  /* NOTIF */
+  .notif {
+    padding: 0.6rem 1rem; border-radius: 3px; font-size: 0.82rem; margin-bottom: 1rem;
+    font-family: var(--mono); display: none;
+  }
+  .notif.ok { background: #e6f4ee; color: #1a5c3a; border-left: 3px solid var(--accent2); display: block; }
+  .notif.err { background: #fceee8; color: #8c2a10; border-left: 3px solid var(--accent3); display: block; }
+  .notif.warn { background: #fff8e6; color: #7a5200; border-left: 3px solid #e8a920; display: block; }
+
+  /* VOLUMEN */
+  .vol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .figure-box {
+    background: #fdf9f0; border: 1.5px dashed #d4b86e; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .resultado-box {
+    background: #e8f4ef; border-left: 4px solid var(--accent2);
+    padding: 1.2rem 1.5rem; border-radius: 0 4px 4px 0; margin-top: 1rem;
+  }
+  .resultado-box .r-label { font-size: 0.75rem; font-weight: 500; color: var(--accent2); text-transform: uppercase; letter-spacing: 0.06em; }
+  .resultado-box .r-value { font-family: var(--mono); font-size: 2.2rem; font-weight: 500; color: #1a4a38; margin-top: 0.2rem; }
+  .resultado-box .r-formula { font-family: var(--mono); font-size: 0.8rem; color: #3a7a5a; margin-top: 0.5rem; }
+
+  .paso-card {
+    background: #f7f9fb; border: 1px solid var(--border); border-radius: 3px;
+    padding: 0.8rem 1rem; margin-bottom: 0.6rem; display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .paso-num {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-family: var(--mono); font-size: 0.82rem; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+  .paso-text { font-size: 0.88rem; line-height: 1.6; }
+  .paso-text strong { font-family: var(--mono); font-weight: 500; }
+
+  /* UML / CÓDIGO */
+  .uml-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .class-box {
+    border: 2px solid var(--table-head); border-radius: 3px; overflow: hidden; font-size: 0.8rem;
+  }
+  .class-head {
+    background: var(--table-head); color: #fff; padding: 0.5rem 0.8rem;
+    font-family: var(--mono); font-weight: 500; font-size: 0.85rem; text-align: center;
+  }
+  .class-attrs, .class-methods {
+    padding: 0.5rem 0.8rem; font-family: var(--mono); font-size: 0.78rem; line-height: 1.6;
+    border-top: 1px solid var(--border);
+  }
+  .class-attrs { color: #5a3a7a; background: #faf8fc; }
+  .class-methods { color: #1a5c3a; background: #f8fcf9; }
+  .attr-minus { color: #c0392b; }
+  .attr-plus { color: #1a5c3a; }
+
+  pre.code-block {
+    background: #1c1b18; color: #e8e4d9; font-family: var(--mono); font-size: 0.78rem;
+    padding: 1.2rem; border-radius: 4px; overflow-x: auto; line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .kw { color: #7fa8d4; }
+  .ty { color: #b8d7a3; }
+  .fn { color: #f0c266; }
+  .cm { color: #5a7a5a; }
+  .st { color: #e8a070; }
+
+  /* RELACIONES */
+  .rel-pill {
+    display: inline-block; font-family: var(--mono); font-size: 0.72rem;
+    padding: 2px 8px; border-radius: 2px; margin: 2px;
+  }
+  .rel-herencia { background: #e7f0f8; color: var(--accent); border: 1px solid #b5d0e8; }
+  .rel-composicion { background: #fdf0e8; color: var(--accent3); border: 1px solid #f0c8a8; }
+
+  /* DEMO */
+  .demo-output {
+    background: #1c1b18; color: #b8d7a3; font-family: var(--mono); font-size: 0.8rem;
+    padding: 1rem; border-radius: 4px; min-height: 120px; line-height: 1.7; white-space: pre-wrap;
+  }
+
+  @media (max-width: 700px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .vol-grid, .uml-grid { grid-template-columns: 1fr; }
+    section { padding: 1.2rem 1rem; }
+    header { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">Universidad Americana</div>
+    <div class="subtitle">Taller de Programación &nbsp;·&nbsp; Ingeniería en Informática</div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="tab('t1',this)">1 · Cuadro de Alumnos</button>
+  <button onclick="tab('t2',this)">2 · Volumen Lingote</button>
+  <button onclick="tab('t3',this)">3 · Diagrama UML</button>
+</nav>
+
+<!-- ══════════════ TAB 1 ══════════════ -->
+<section id="t1" class="active">
+  <div class="section-title">Registro de Alumnos</div>
+
+  <div class="card">
+    <h3>Ingreso de Datos</h3>
+    <div id="notif1" class="notif"></div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Código de Alumno</label>
+        <input type="number" id="codigo" placeholder="Ingrese código (-99 fin)" />
+      </div>
+      <div class="field">
+        <label>Sexo</label>
+        <select id="sexo">
+          <option value="">— Seleccionar —</option>
+          <option value="0">0 — Hombre</option>
+          <option value="1">1 — Mujer</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Curso</label>
+        <select id="curso">
+          <option value="">— Seleccionar —</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <button class="btn btn-primary" onclick="agregar()">Agregar</button>
+      <button class="btn btn-secondary" onclick="finalizar()">Finalizar (−99)</button>
+      <button class="btn btn-success" onclick="resetTodo()">Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Cuadro Estadístico — Carrera Informática</h3>
+    <table class="tabla-cuadro">
+      <thead>
+        <tr>
+          <th colspan="7" style="text-align:left; padding-left:1rem;">Distribución por Curso y Sexo</th>
+        </tr>
+        <tr>
+          <th style="text-align:left;">Sexo</th>
+          <th>Curso 1</th>
+          <th>Curso 2</th>
+          <th>Curso 3</th>
+          <th>Curso 4</th>
+          <th>Curso 5</th>
+          <th>Totales</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hombres</td>
+          <td id="h1">0</td><td id="h2">0</td><td id="h3">0</td><td id="h4">0</td><td id="h5">0</td>
+          <td id="ht" class="total-col">0</td>
+        </tr>
+        <tr>
+          <td>Mujeres</td>
+          <td id="m1">0</td><td id="m2">0</td><td id="m3">0</td><td id="m4">0</td><td id="m5">0</td>
+          <td id="mt" class="total-col">0</td>
+        </tr>
+        <tr class="totales-row">
+          <td>Totales</td>
+          <td id="t1c">0</td><td id="t2c">0</td><td id="t3c">0</td><td id="t4c">0</td><td id="t5c">0</td>
+          <td id="tt" class="total-col">0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="background:#f7f9fb;">
+    <h3>Alumnos Registrados en esta Sesión</h3>
+    <div id="lista-alumnos" style="font-family:var(--mono); font-size:0.8rem; color:var(--muted); line-height:1.9;">
+      — Ningún alumno ingresado aún —
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TAB 2 ══════════════ -->
+<section id="t2">
+  <div class="section-title">Volumen del Lingote de Oro</div>
+
+  <div class="vol-grid">
+    <div>
+      <div class="card">
+        <h3>Dimensiones del Lingote</h3>
+        <div class="figure-box" style="margin-bottom:1rem;">
+          <!-- SVG lingote -->
+          <svg viewBox="0 0 300 180" width="280" height="168" xmlns="http://www.w3.org/2000/svg">
+            <!-- cara frontal: trapecio -->
+            <polygon points="30,140 110,140 80,60 60,60" fill="#f0d060" stroke="#8a7020" stroke-width="1.5"/>
+            <!-- cara trasera (arriba del paralelogramo) -->
+            <polygon points="80,60 60,60 170,60 190,60" fill="#e8c840" stroke="#8a7020" stroke-width="1.5"/>
+            <!-- cara lateral derecha -->
+            <polygon points="110,140 230,140 190,60 80,60" fill="#d4b030" stroke="#8a7020" stroke-width="1.5"/>
+            <!-- cara superior -->
+            <polygon points="60,60 80,60 190,60 170,60" fill="#f8e080" stroke="#8a7020" stroke-width="1.5"/>
+            <!-- cara trasera izquierda -->
+            <polygon points="30,140 150,140 110,140" fill="#c8a828" stroke="#8a7020" stroke-width="1"/>
+            <!-- cara fondo -->
+            <polygon points="30,140 150,140 230,140 110,140" fill="#c8a828" stroke="#8a7020" stroke-width="1"/>
+            <!-- cotas -->
+            <!-- altura = 2 -->
+            <line x1="20" y1="60" x2="20" y2="140" stroke="#333" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="16" y1="60" x2="24" y2="60" stroke="#333" stroke-width="1"/>
+            <line x1="16" y1="140" x2="24" y2="140" stroke="#333" stroke-width="1"/>
+            <text x="10" y="105" text-anchor="middle" font-size="11" fill="#333" font-family="monospace">h=2</text>
+            <!-- base inferior = 4 -->
+            <line x1="30" y1="155" x2="110" y2="155" stroke="#333" stroke-width="1"/>
+            <line x1="30" y1="151" x2="30" y2="159" stroke="#333" stroke-width="1"/>
+            <line x1="110" y1="151" x2="110" y2="159" stroke="#333" stroke-width="1"/>
+            <text x="70" y="168" text-anchor="middle" font-size="11" fill="#333" font-family="monospace">b=4</text>
+            <!-- base superior = 2 -->
+            <line x1="60" y1="52" x2="80" y2="52" stroke="#333" stroke-width="1"/>
+            <line x1="60" y1="48" x2="60" y2="56" stroke="#333" stroke-width="1"/>
+            <line x1="80" y1="48" x2="80" y2="56" stroke="#333" stroke-width="1"/>
+            <text x="70" y="45" text-anchor="middle" font-size="11" fill="#333" font-family="monospace">a=2</text>
+            <!-- largo = 10 -->
+            <line x1="110" y1="148" x2="230" y2="148" stroke="#555" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="175" y="162" text-anchor="middle" font-size="11" fill="#555" font-family="monospace">L=10</text>
+          </svg>
+        </div>
+        <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="field">
+            <label>Base mayor (b) cm</label>
+            <input type="number" id="vb" value="4" min="0" step="0.1" oninput="calcVol()"/>
+          </div>
+          <div class="field">
+            <label>Base menor (a) cm</label>
+            <input type="number" id="va" value="2" min="0" step="0.1" oninput="calcVol()"/>
+          </div>
+          <div class="field">
+            <label>Altura trapecio (h) cm</label>
+            <input type="number" id="vh" value="2" min="0" step="0.1" oninput="calcVol()"/>
+          </div>
+          <div class="field">
+            <label>Largo lingote (L) cm</label>
+            <input type="number" id="vl" value="10" min="0" step="0.1" oninput="calcVol()"/>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="calcVol()">Calcular Volumen</button>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Procedimiento de Cálculo</h3>
+        <div class="paso-card">
+          <div class="paso-num">1</div>
+          <div class="paso-text">
+            <strong>Área del trapecio isósceles:</strong><br>
+            A = (a + b) / 2 × h<br>
+            A = (<span id="pa">2</span> + <span id="pb">4</span>) / 2 × <span id="ph">2</span> = <strong id="pA">6.00</strong> cm²
+          </div>
+        </div>
+        <div class="paso-card">
+          <div class="paso-num">2</div>
+          <div class="paso-text">
+            <strong>Volumen del prisma:</strong><br>
+            V = Área base × Largo<br>
+            V = <span id="pA2">6.00</span> × <span id="pl">10</span> = <strong id="pV">60.00</strong> cm³
+          </div>
+        </div>
+        <div class="resultado-box">
+          <div class="r-label">Volumen del Lingote</div>
+          <div class="r-value" id="res-vol">60.00 cm³</div>
+          <div class="r-formula" id="res-formula">V = ((2+4)/2 × 2) × 10 = 6 × 10 = 60 cm³</div>
+        </div>
+        <div class="resultado-box" style="background:#e8f0fb; border-left-color:var(--accent); margin-top:0.8rem;">
+          <div class="r-label" style="color:var(--accent);">Área del Trapecio</div>
+          <div class="r-value" style="color:#1a3a6a; font-size:1.6rem;" id="res-area">6.00 cm²</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TAB 3 ══════════════ -->
+<section id="t3">
+  <div class="section-title">Diagrama UML — Comprobante / Recibo</div>
+
+  <div class="card">
+    <h3>Relaciones entre Clases</h3>
+    <div style="margin-bottom:0.8rem; font-size:0.83rem; color:var(--muted); line-height:1.6;">
+      El diagrama modela un sistema de comprobantes (facturas/recibos) con sus entidades relacionadas.
+    </div>
+    <div>
+      <span class="rel-pill rel-herencia">▷ Herencia: Recibo → Comprobante</span>
+      <span class="rel-pill rel-composicion">◆ Composición: Comprobante ◆─ Fecha</span>
+      <span class="rel-pill rel-composicion">◆ Composición: Recibo ◆─ Proveedor</span>
+    </div>
+  </div>
+
+  <!-- Diagrama UML visual -->
+  <div class="uml-grid">
+    <div class="class-box">
+      <div class="class-head">Fecha</div>
+      <div class="class-attrs">
+        <span class="attr-minus">−</span>dia : int<br>
+        <span class="attr-minus">−</span>mes : int<br>
+        <span class="attr-minus">−</span>anio : int
+      </div>
+      <div class="class-methods">
+        <span class="attr-plus">+</span>Fecha()<br>
+        <span class="attr-plus">+</span>getDia() : int<br>
+        <span class="attr-plus">+</span>setDia(dia:int) : void<br>
+        <span class="attr-plus">+</span>getMes() : int<br>
+        <span class="attr-plus">+</span>setMes(mes:int) : void<br>
+        <span class="attr-plus">+</span>getAnio() : int<br>
+        <span class="attr-plus">+</span>setAnio(anio:int) : void
+      </div>
+    </div>
+    <div class="class-box">
+      <div class="class-head">Comprobante</div>
+      <div class="class-attrs">
+        <span class="attr-minus">−</span>tipo : char<br>
+        <span class="attr-minus">−</span>numero : int<br>
+        <span class="attr-minus">−</span>fecha : Fecha
+      </div>
+      <div class="class-methods">
+        <span class="attr-plus">+</span>Comprobante()<br>
+        <span class="attr-plus">+</span>getTipo() : char<br>
+        <span class="attr-plus">+</span>setTipo(tipo:char) : void<br>
+        <span class="attr-plus">+</span>getNumero() : int<br>
+        <span class="attr-plus">+</span>setNumero(numero:int) : void<br>
+        <span class="attr-plus">+</span>getFecha() : Fecha<br>
+        <span class="attr-plus">+</span>setFecha(fecha:Fecha) : void
+      </div>
+    </div>
+    <div class="class-box" style="border-color:var(--accent2);">
+      <div class="class-head" style="background:var(--accent2);">Recibo &nbsp;<small style="font-size:0.7rem;opacity:0.8;">extends Comprobante</small></div>
+      <div class="class-attrs">
+        <span class="attr-minus">−</span>proveedor : Proveedor<br>
+        <span class="attr-minus">−</span>total : float<br>
+        <span class="attr-minus">−</span>detalle : String
+      </div>
+      <div class="class-methods">
+        <span class="attr-plus">+</span>Recibo()<br>
+        <span class="attr-plus">+</span>getProveedor() : Proveedor<br>
+        <span class="attr-plus">+</span>setProveedor(p:Proveedor) : void<br>
+        <span class="attr-plus">+</span>getTotal() : float<br>
+        <span class="attr-plus">+</span>setTotal(total:float) : void<br>
+        <span class="attr-plus">+</span>getDetalle() : String<br>
+        <span class="attr-plus">+</span>setDetalle(d:String) : void
+      </div>
+    </div>
+    <div class="class-box">
+      <div class="class-head">Proveedor</div>
+      <div class="class-attrs">
+        <span class="attr-minus">−</span>codigo : int<br>
+        <span class="attr-minus">−</span>razonsocial : String
+      </div>
+      <div class="class-methods">
+        <span class="attr-plus">+</span>Proveedor()<br>
+        <span class="attr-plus">+</span>getCodigo() : int<br>
+        <span class="attr-plus">+</span>setCodigo(codigo:int) : void<br>
+        <span class="attr-plus">+</span>getRazonSocial() : String<br>
+        <span class="attr-plus">+</span>setRazonSocial(rs:String) : void
+      </div>
+    </div>
+  </div>
+
+  <!-- Código Java -->
+  <div class="card" style="margin-top:1.5rem;">
+    <h3>Implementación en Java</h3>
+
+<pre class="code-block"><span class="cm">// ── Clase Fecha ──────────────────────────────────────</span>
+<span class="kw">public class</span> <span class="ty">Fecha</span> {
+    <span class="kw">private int</span> dia, mes, anio;
+
+    <span class="kw">public</span> <span class="fn">Fecha</span>() { <span class="kw">this</span>.dia=<span class="st">1</span>; <span class="kw">this</span>.mes=<span class="st">1</span>; <span class="kw">this</span>.anio=<span class="st">2025</span>; }
+    <span class="kw">public</span> <span class="fn">Fecha</span>(<span class="kw">int</span> d, <span class="kw">int</span> m, <span class="kw">int</span> a) { dia=d; mes=m; anio=a; }
+
+    <span class="kw">public int</span> <span class="fn">getDia</span>()  { <span class="kw">return</span> dia; }
+    <span class="kw">public void</span> <span class="fn">setDia</span>(<span class="kw">int</span> dia)   { <span class="kw">this</span>.dia=dia; }
+    <span class="kw">public int</span> <span class="fn">getMes</span>()  { <span class="kw">return</span> mes; }
+    <span class="kw">public void</span> <span class="fn">setMes</span>(<span class="kw">int</span> mes)   { <span class="kw">this</span>.mes=mes; }
+    <span class="kw">public int</span> <span class="fn">getAnio</span>() { <span class="kw">return</span> anio; }
+    <span class="kw">public void</span> <span class="fn">setAnio</span>(<span class="kw">int</span> anio) { <span class="kw">this</span>.anio=anio; }
+
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">toString</span>() {
+        <span class="kw">return</span> dia + <span class="st">"/"</span> + mes + <span class="st">"/"</span> + anio;
+    }
+}
+
+<span class="cm">// ── Clase Proveedor ──────────────────────────────────</span>
+<span class="kw">public class</span> <span class="ty">Proveedor</span> {
+    <span class="kw">private int</span>    codigo;
+    <span class="kw">private</span> <span class="ty">String</span> razonsocial;
+
+    <span class="kw">public</span> <span class="fn">Proveedor</span>() {}
+    <span class="kw">public</span> <span class="fn">Proveedor</span>(<span class="kw">int</span> cod, <span class="ty">String</span> rs) { codigo=cod; razonsocial=rs; }
+
+    <span class="kw">public int</span>    <span class="fn">getCodigo</span>()                    { <span class="kw">return</span> codigo; }
+    <span class="kw">public void</span>   <span class="fn">setCodigo</span>(<span class="kw">int</span> codigo)           { <span class="kw">this</span>.codigo=codigo; }
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getRazonSocial</span>()               { <span class="kw">return</span> razonsocial; }
+    <span class="kw">public void</span>   <span class="fn">setRazonSocial</span>(<span class="ty">String</span> rs)       { <span class="kw">this</span>.razonsocial=rs; }
+}
+
+<span class="cm">// ── Clase Comprobante ────────────────────────────────</span>
+<span class="kw">public class</span> <span class="ty">Comprobante</span> {
+    <span class="kw">private char</span>  tipo;
+    <span class="kw">private int</span>   numero;
+    <span class="kw">private</span> <span class="ty">Fecha</span> fecha;     <span class="cm">// ◆ Composición con Fecha</span>
+
+    <span class="kw">public</span> <span class="fn">Comprobante</span>() { fecha = <span class="kw">new</span> <span class="fn">Fecha</span>(); }
+
+    <span class="kw">public char</span>  <span class="fn">getTipo</span>()                     { <span class="kw">return</span> tipo; }
+    <span class="kw">public void</span>  <span class="fn">setTipo</span>(<span class="kw">char</span> tipo)             { <span class="kw">this</span>.tipo=tipo; }
+    <span class="kw">public int</span>   <span class="fn">getNumero</span>()                   { <span class="kw">return</span> numero; }
+    <span class="kw">public void</span>  <span class="fn">setNumero</span>(<span class="kw">int</span> numero)          { <span class="kw">this</span>.numero=numero; }
+    <span class="kw">public</span> <span class="ty">Fecha</span> <span class="fn">getFecha</span>()                    { <span class="kw">return</span> fecha; }
+    <span class="kw">public void</span>  <span class="fn">setFecha</span>(<span class="ty">Fecha</span> fecha)         { <span class="kw">this</span>.fecha=fecha; }
+}
+
+<span class="cm">// ── Clase Recibo (hereda de Comprobante) ─────────────</span>
+<span class="kw">public class</span> <span class="ty">Recibo</span> <span class="kw">extends</span> <span class="ty">Comprobante</span> {
+    <span class="kw">private</span> <span class="ty">Proveedor</span> proveedor;  <span class="cm">// ◆ Composición con Proveedor</span>
+    <span class="kw">private float</span>     total;
+    <span class="kw">private</span> <span class="ty">String</span>    detalle;
+
+    <span class="kw">public</span> <span class="fn">Recibo</span>() { <span class="kw">super</span>(); proveedor = <span class="kw">new</span> <span class="fn">Proveedor</span>(); }
+
+    <span class="kw">public</span> <span class="ty">Proveedor</span> <span class="fn">getProveedor</span>()             { <span class="kw">return</span> proveedor; }
+    <span class="kw">public void</span>      <span class="fn">setProveedor</span>(<span class="ty">Proveedor</span> p)  { <span class="kw">this</span>.proveedor=p; }
+    <span class="kw">public float</span>     <span class="fn">getTotal</span>()                  { <span class="kw">return</span> total; }
+    <span class="kw">public void</span>      <span class="fn">setTotal</span>(<span class="kw">float</span> total)       { <span class="kw">this</span>.total=total; }
+    <span class="kw">public</span> <span class="ty">String</span>    <span class="fn">getDetalle</span>()                { <span class="kw">return</span> detalle; }
+    <span class="kw">public void</span>      <span class="fn">setDetalle</span>(<span class="ty">String</span> d)       { <span class="kw">this</span>.detalle=d; }
+}
+
+<span class="cm">// ── Clase PruebaComprobante (main) ───────────────────</span>
+<span class="kw">public class</span> <span class="ty">PruebaComprobante</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(<span class="ty">String</span>[] args) {
+        <span class="ty">Proveedor</span> prov = <span class="kw">new</span> <span class="fn">Proveedor</span>(<span class="st">101</span>, <span class="st">"TechCorp S.A."</span>);
+
+        <span class="ty">Fecha</span> f = <span class="kw">new</span> <span class="fn">Fecha</span>(<span class="st">20</span>, <span class="st">5</span>, <span class="st">2025</span>);
+
+        <span class="ty">Recibo</span> r = <span class="kw">new</span> <span class="fn">Recibo</span>();
+        r.<span class="fn">setTipo</span>(<span class="st">'R'</span>);
+        r.<span class="fn">setNumero</span>(<span class="st">1001</span>);
+        r.<span class="fn">setFecha</span>(f);
+        r.<span class="fn">setProveedor</span>(prov);
+        r.<span class="fn">setTotal</span>(<span class="st">15750.50f</span>);
+        r.<span class="fn">setDetalle</span>(<span class="st">"Compra equipos informáticos"</span>);
+
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="st">"Tipo: "</span>    + r.<span class="fn">getTipo</span>());
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="st">"Número: "</span> + r.<span class="fn">getNumero</span>());
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="st">"Fecha: "</span>  + r.<span class="fn">getFecha</span>());
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="st">"Proveedor: "</span> + r.<span class="fn">getProveedor</span>().<span class="fn">getRazonSocial</span>());
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="st">"Total: $"</span> + r.<span class="fn">getTotal</span>());
+        <span class="ty">System</span>.out.<span class="fn">println</span>(<span class="st">"Detalle: "</span> + r.<span class="fn">getDetalle</span>());
+    }
+}</pre>
+
+    <h3 style="margin-top:0.8rem;">Salida del Programa (simulada)</h3>
+    <div class="demo-output">Tipo: R
+Número: 1001
+Fecha: 20/5/2025
+Proveedor: TechCorp S.A.
+Total: $15750.5
+Detalle: Compra equipos informáticos</div>
+  </div>
+
+</section>
+
+<script>
+// ══ TAB NAVIGATION ══
+function tab(id, btn) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ══ TAB 1 — ALUMNOS ══
+const matriz = { h: [0,0,0,0,0], m: [0,0,0,0,0] };
+let alumnos = [];
+let finalizado = false;
+
+function mostrarNotif(id, msg, tipo) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className = 'notif ' + tipo;
+  setTimeout(() => { el.className = 'notif'; }, 3000);
+}
+
+function agregar() {
+  if (finalizado) { mostrarNotif('notif1','Proceso finalizado. Reinicie para ingresar más datos.','warn'); return; }
+  const cod  = parseInt(document.getElementById('codigo').value);
+  const sexo = document.getElementById('sexo').value;
+  const cur  = document.getElementById('curso').value;
+
+  if (isNaN(cod)) { mostrarNotif('notif1','Ingrese un código de alumno válido.','err'); return; }
+  if (cod === -99) { finalizar(); return; }
+  if (sexo === '') { mostrarNotif('notif1','Seleccione el sexo del alumno.','err'); return; }
+  if (cur === '') { mostrarNotif('notif1','Seleccione el curso.','err'); return; }
+
+  const s = parseInt(sexo);
+  const c = parseInt(cur) - 1;
+  if (s === 0) matriz.h[c]++; else matriz.m[c]++;
+  alumnos.push({ cod, sexo: s===0?'Hombre':'Mujer', curso: parseInt(cur) });
+  actualizarTabla();
+  mostrarLista();
+  mostrarNotif('notif1', `Alumno código ${cod} registrado correctamente.`, 'ok');
+  document.getElementById('codigo').value = '';
+  document.getElementById('sexo').value = '';
+  document.getElementById('curso').value = '';
+  document.getElementById('codigo').focus();
+}
+
+function finalizar() {
+  finalizado = true;
+  mostrarNotif('notif1','Proceso finalizado (código −99). Se muestra el cuadro final.','warn');
+}
+
+function resetTodo() {
+  for (let i=0;i<5;i++) { matriz.h[i]=0; matriz.m[i]=0; }
+  alumnos = []; finalizado = false;
+  actualizarTabla(); mostrarLista();
+  document.getElementById('codigo').value = '';
+  mostrarNotif('notif1','Datos reiniciados.','ok');
+}
+
+function actualizarTabla() {
+  for (let i=1;i<=5;i++) {
+    document.getElementById('h'+i).textContent = matriz.h[i-1];
+    document.getElementById('m'+i).textContent = matriz.m[i-1];
+    const tc = matriz.h[i-1] + matriz.m[i-1];
+    document.getElementById('t'+i+'c').textContent = tc;
+  }
+  const ht = matriz.h.reduce((a,b)=>a+b,0);
+  const mt = matriz.m.reduce((a,b)=>a+b,0);
+  document.getElementById('ht').textContent = ht;
+  document.getElementById('mt').textContent = mt;
+  document.getElementById('tt').textContent = ht + mt;
+}
+
+function mostrarLista() {
+  const el = document.getElementById('lista-alumnos');
+  if (alumnos.length === 0) { el.innerHTML = '— Ningún alumno ingresado aún —'; return; }
+  el.innerHTML = alumnos.map((a,i) =>
+    `[${String(i+1).padStart(2,'0')}]  Cód: ${a.cod}   Sexo: ${a.sexo}   Curso: ${a.curso}`
+  ).join('\n');
+}
+
+document.getElementById('codigo').addEventListener('keydown', e => { if (e.key==='Enter') agregar(); });
+
+// ══ TAB 2 — VOLUMEN ══
+function calcVol() {
+  const a = parseFloat(document.getElementById('va').value)||0;
+  const b = parseFloat(document.getElementById('vb').value)||0;
+  const h = parseFloat(document.getElementById('vh').value)||0;
+  const L = parseFloat(document.getElementById('vl').value)||0;
+  const area = (a+b)/2 * h;
+  const vol  = area * L;
+  document.getElementById('pa').textContent = a;
+  document.getElementById('pb').textContent = b;
+  document.getElementById('ph').textContent = h;
+  document.getElementById('pA').textContent = area.toFixed(2);
+  document.getElementById('pA2').textContent = area.toFixed(2);
+  document.getElementById('pl').textContent = L;
+  document.getElementById('pV').textContent = vol.toFixed(2);
+  document.getElementById('res-vol').textContent = vol.toFixed(2) + ' cm³';
+  document.getElementById('res-area').textContent = area.toFixed(2) + ' cm²';
+  document.getElementById('res-formula').textContent =
+    `V = ((${a}+${b})/2 × ${h}) × ${L} = ${area.toFixed(2)} × ${L} = ${vol.toFixed(2)} cm³`;
+}
+calcVol();
+</script>
+</body>
+</html>
